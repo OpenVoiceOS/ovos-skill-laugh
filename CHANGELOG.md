@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.1.0a2](https://github.com/OpenVoiceOS/ovos-skill-laugh/tree/2.1.0a2) (2026-12-05)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-laugh/compare/2.1.0a1...2.1.0a2)
+
+**Merged pull requests:**
+
+- chore: remove the orphaned kab Stop.voc [\#144](https://github.com/OpenVoiceOS/ovos-skill-laugh/pull/144) ([mikejgray](https://github.com/mikejgray))
+
 ## [2.1.0a1](https://github.com/OpenVoiceOS/ovos-skill-laugh/tree/2.1.0a1) (2026-12-05)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-laugh/compare/2.0.0a8...2.1.0a1)
