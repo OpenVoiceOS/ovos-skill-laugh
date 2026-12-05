@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.1.1a1](https://github.com/OpenVoiceOS/ovos-skill-laugh/tree/2.1.1a1) (2026-12-05)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-laugh/compare/2.1.0a2...2.1.1a1)
+
+**Merged pull requests:**
+
+- fix: stop the laugh timer from removing the random\_laugh intent handler [\#143](https://github.com/OpenVoiceOS/ovos-skill-laugh/pull/143) ([mikejgray](https://github.com/mikejgray))
+
 ## [2.1.0a2](https://github.com/OpenVoiceOS/ovos-skill-laugh/tree/2.1.0a2) (2026-12-05)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-laugh/compare/2.1.0a1...2.1.0a2)
