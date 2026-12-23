@@ -8,8 +8,11 @@ from typing import Literal, Optional
 
 from ovos_bus_client.message import Message
 from ovos_workshop.decorators import intent_handler
-from ovos_workshop.intents import IntentBuilder
 from ovos_workshop.skills import OVOSSkill
+
+# Must differ from every intent name: scheduled events share the "<skill_id>:<name>"
+# bus topic with intents, and cancel_scheduled_event removes ALL handlers on it (#142).
+RANDOM_LAUGH_EVENT = "random_laugh_timer"
 
 
 class LaughSkill(OVOSSkill):
@@ -135,7 +138,7 @@ class LaughSkill(OVOSSkill):
         self.random_laugh = True
         self.handle_laugh_event(message)
 
-    @intent_handler(IntentBuilder("StopLaughing").require("stop").require("laugh"))
+    @intent_handler("stop_laughing.intent")
     def halt_laughing(self, message: Message) -> None:
         """Stop the random laughing."""
         self.log.info("Laughing skill: Stopping")
@@ -143,7 +146,7 @@ class LaughSkill(OVOSSkill):
         if self.random_laugh and not self.special_day():
             self.log.info("Laughing skill: Stopping random laugh event")
             self.random_laugh = False
-            self.cancel_scheduled_event("random_laugh")
+            self.cancel_scheduled_event(RANDOM_LAUGH_EVENT)
             self.speak_dialog("cancel")
             # if haunted == True it will be back on reboot ;)
         else:
@@ -155,9 +158,9 @@ class LaughSkill(OVOSSkill):
             return
         self.log.info("Laughing skill: Handling laugh event")
         self.laugh()
-        self.cancel_scheduled_event("random_laugh")
+        self.cancel_scheduled_event(RANDOM_LAUGH_EVENT)
         self.schedule_event(
             self.handle_laugh_event,
             datetime.now() + timedelta(seconds=random.randrange(200, 10800)),
-            name="random_laugh",
+            name=RANDOM_LAUGH_EVENT,
         )
